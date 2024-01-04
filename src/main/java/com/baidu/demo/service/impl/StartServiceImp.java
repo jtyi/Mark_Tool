@@ -17,6 +17,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.ParseException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -105,11 +109,23 @@ public class StartServiceImp extends ServiceImpl<StartMapper, DetailTable> imple
 
     @Override
     public List<DetailTable> getDocument(Long userId) {
+        //获取当天时间
+        LocalDate today = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        // 获取当天的0点01分
+        LocalDateTime startOfDay = today.atStartOfDay().plusMinutes(1);
+        String startformat = startOfDay.format(formatter);
+
+        // 获取当天的23:59分
+        LocalDateTime endOfDay = LocalDateTime.of(today, LocalTime.MAX);
+        String endformat = endOfDay.format(formatter);
+
+
         //根据用户名获取数据
         LambdaQueryWrapper<DetailTable> QueryWrapper = new LambdaQueryWrapper<>();
         QueryWrapper.eq(DetailTable::getUserId,userId)
-                //.ne(DetailTable::getEndTime,null)
-                .isNotNull(DetailTable::getEndTime);
+                .isNotNull(DetailTable::getEndTime)
+                .ge(DetailTable::getBeginTime,startformat).le(DetailTable::getEndTime,endformat);
         List<DetailTable> detailtablelist = startMapper.selectList(QueryWrapper);
         return detailtablelist;
     }
