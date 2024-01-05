@@ -10,6 +10,11 @@ mybatis-plus:
 server:
   port: 8081
 
+springfox:
+  documentation:
+    swagger-ui:
+      enabled: true
+
 spring:
   mvc:
     servlet:
