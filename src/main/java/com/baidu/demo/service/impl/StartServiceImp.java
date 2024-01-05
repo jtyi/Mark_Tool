@@ -59,15 +59,7 @@ public class StartServiceImp extends ServiceImpl<StartMapper, DetailTable> imple
     }
     //点击结束，先获取数据id，查询begintime
     @Override
-    public DetailTable getBeginTime(DetailTableReq detailTable) throws ParseException {
-//        String pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSZ";
-//
-//        SimpleDateFormat inputFormat = new SimpleDateFormat(pattern);
-//        SimpleDateFormat outputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-//        Date date = inputFormat.parse(detailTable.getGatherName());
-//        String formattedDate = outputFormat.format(date);
-//        detailTable.setBeginTime(formattedDate);
-
+    public DetailTable getBeginTime(DetailTableReq detailTable){
         LambdaQueryWrapper<DetailTable> QueryWrapper = new LambdaQueryWrapper<>();
           QueryWrapper.eq(DetailTable::getUserId,detailTable.getUserId())
                 .eq(DetailTable::getBeginTime,detailTable.getBeginTime());
@@ -126,6 +118,18 @@ public class StartServiceImp extends ServiceImpl<StartMapper, DetailTable> imple
         QueryWrapper.eq(DetailTable::getUserId,userId)
                 .isNotNull(DetailTable::getEndTime)
                 .ge(DetailTable::getBeginTime,startformat).le(DetailTable::getEndTime,endformat);
+        List<DetailTable> detailtablelist = startMapper.selectList(QueryWrapper);
+        return detailtablelist;
+    }
+
+    @Override
+    //根据userId,begintime,endtime获取想要时间段的数据
+    public List<DetailTable> getSelectDocument(DetailTable detailTable) {
+        LambdaQueryWrapper<DetailTable> QueryWrapper = new LambdaQueryWrapper<>();
+        QueryWrapper.eq(DetailTable::getUserId,detailTable.getUserId())
+                .isNotNull(DetailTable::getEndTime)
+                .ge(DetailTable::getBeginTime,detailTable.getBeginTime())//大于等于
+                .le(DetailTable::getEndTime,detailTable.getEndTime());//小于等于
         List<DetailTable> detailtablelist = startMapper.selectList(QueryWrapper);
         return detailtablelist;
     }

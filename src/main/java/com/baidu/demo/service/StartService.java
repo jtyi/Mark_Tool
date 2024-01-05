@@ -24,4 +24,6 @@ public interface StartService extends IService<DetailTable> {
     List<DetailTable> getDocument(Long userId);
 
     Integer deleteDocument(DetailTable detailTable);
+
+    List<DetailTable> getSelectDocument(DetailTable detailTable);
 }
