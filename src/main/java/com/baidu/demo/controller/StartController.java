@@ -82,7 +82,10 @@ public class StartController {
 
 
         DetailTable detailTable1 = new DetailTable();
+        //前端传来的两个参数，Id和userId，根据其进行查找数据并插入
+        detailTable1.setId(req.getId());
         detailTable1.setUserId(req.getUserId());
+
         detailTable1.setBeginTime(beginTime.getBeginTime());
         detailTable1.setEndTime(endTime1);
         detailTable1.setRecoadTime(timeString);

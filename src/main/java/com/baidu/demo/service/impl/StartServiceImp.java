@@ -62,7 +62,8 @@ public class StartServiceImp extends ServiceImpl<StartMapper, DetailTable> imple
     public DetailTable getBeginTime(DetailTableReq detailTable){
         LambdaQueryWrapper<DetailTable> QueryWrapper = new LambdaQueryWrapper<>();
           QueryWrapper.eq(DetailTable::getUserId,detailTable.getUserId())
-                .eq(DetailTable::getBeginTime,detailTable.getBeginTime());
+                  .eq(DetailTable::getId,detailTable.getId());
+                //.eq(DetailTable::getBeginTime,detailTable.getBeginTime());
         DetailTable detailTable1 = startMapper.selectOne(QueryWrapper);
         return detailTable1;
     }
@@ -88,7 +89,8 @@ public class StartServiceImp extends ServiceImpl<StartMapper, DetailTable> imple
     public void setEndAndREcoadTime(DetailTable detailTable) {
         LambdaQueryWrapper<DetailTable> QueryWrapper = new LambdaQueryWrapper<>();
         QueryWrapper.eq(DetailTable::getUserId,detailTable.getUserId())
-                    .eq(DetailTable::getBeginTime,detailTable.getBeginTime());
+                    //.eq(DetailTable::getBeginTime,detailTable.getBeginTime());
+                .eq(DetailTable::getId,detailTable.getId());
         //获取数据，并设置结束时间以及时间间隔，再根据QueryWrapper去更新数据
         DetailTable detailTable1 = startMapper.selectOne(QueryWrapper);
         detailTable1.setEndTime(detailTable.getEndTime());
