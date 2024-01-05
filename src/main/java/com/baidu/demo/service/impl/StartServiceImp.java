@@ -130,8 +130,8 @@ public class StartServiceImp extends ServiceImpl<StartMapper, DetailTable> imple
         LambdaQueryWrapper<DetailTable> QueryWrapper = new LambdaQueryWrapper<>();
         QueryWrapper.eq(DetailTable::getUserId,detailTable.getUserId())
                 .isNotNull(DetailTable::getEndTime)
-                .ge(DetailTable::getBeginTime,detailTable.getBeginTime())//大于等于
-                .le(DetailTable::getEndTime,detailTable.getEndTime());//小于等于
+                .ge(DetailTable::getBeginTime,detailTable.getBeginTime())//数据采集的开始时间大于等于给定的初始时间
+                .le(DetailTable::getBeginTime,detailTable.getEndTime());//数据采集的开始时间小于等于给定的结束时间
         List<DetailTable> detailtablelist = startMapper.selectList(QueryWrapper);
         return detailtablelist;
     }
