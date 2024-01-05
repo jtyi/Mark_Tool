@@ -87,10 +87,7 @@ public class SelectTimeDocument {
         outputStream.close();
         //fileOutputStream.close();
         excel.close();
-        //导出成功后/在根据userName删除数据库记录
-        //Integer i = startService.deleteDocument(detailTable);
 
         return Result.success("导出成功");
-        //return Result.success((Detailtable) detailtablelist);
     }
 }
