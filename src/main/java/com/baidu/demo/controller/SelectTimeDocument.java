@@ -29,7 +29,7 @@ public class SelectTimeDocument {
         //把session的用户id取出来
 
         if(detailTable.getBeginTime().getTime() >= detailTable.getEndTime().getTime()){//判断起始时间如果大于等于结束时间，则返回错误消息
-            return Result.error("请输入正确的时间范围");
+            return Result.error("生成失败,请输入正确的时间范围");
         }
 
         List<DetailTable> detailtablelist = startService.getSelectDocument(detailTable);//获取想要的时间段
