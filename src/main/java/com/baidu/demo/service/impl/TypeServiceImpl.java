@@ -5,10 +5,12 @@ import com.baidu.demo.request.TypeReq;
 import com.baidu.demo.service.RoadScenariosService;
 import com.baidu.demo.util.Tools;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.baidu.demo.entity.Type;
 import com.baidu.demo.service.TypeService;
 import com.baidu.demo.Mapper.TypeMapper;
+import io.swagger.models.auth.In;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -26,6 +28,8 @@ public class TypeServiceImpl extends ServiceImpl<TypeMapper, Type>
 
     @Autowired
     private RoadScenariosService roadScenariosService;
+    @Autowired
+    private TypeMapper typeMapper;
 
     @Override
     public TypeReq sceneList(TypeReq req) {
@@ -50,6 +54,17 @@ public class TypeServiceImpl extends ServiceImpl<TypeMapper, Type>
             typeReq.setRoadScenariosList(roadScenariosList);
         }
         return typeReq;//返回type,包括type的id，name，以及根据type的id查询到的所有road
+    }
+
+    //用户登录或注册后，返回全部type数据
+    @Override
+    public List<Type> selectAllType() {
+        LambdaQueryWrapper<Type> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(Type::getId, 1)
+                    .or()
+                     .eq(Type::getId, 2);
+        List<Type> types = typeMapper.selectList(queryWrapper);
+        return types;
     }
 }
 

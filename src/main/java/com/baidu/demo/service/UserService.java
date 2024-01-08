@@ -1,6 +1,7 @@
 package com.baidu.demo.service;
 
 import com.baidu.demo.entity.User;
+import com.baidu.demo.request.UserReq;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.IService;
 

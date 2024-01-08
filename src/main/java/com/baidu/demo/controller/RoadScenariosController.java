@@ -18,7 +18,7 @@ public class RoadScenariosController {
 
     @PostMapping("roadList")
     public Result<RoadScenariosReq> roadList(@RequestBody RoadScenariosReq req){
-        RoadScenariosReq roadScenariosReq = roadScenariosService.roadList(req);//根据roadid和name返回所有gather场景
+        RoadScenariosReq roadScenariosReq = roadScenariosService.roadList(req);//根据typeId和roadName返回所有gather场景
         return Result.success(roadScenariosReq);
     }
 }

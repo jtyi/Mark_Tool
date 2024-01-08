@@ -17,4 +17,5 @@ public interface RoadScenariosService extends IService<RoadScenarios> {
 
     RoadScenariosReq roadList(RoadScenariosReq req);
 
+    List<RoadScenarios> getRoadList(RoadScenarios roadScenarios);
 }

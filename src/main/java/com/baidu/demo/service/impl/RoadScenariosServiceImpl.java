@@ -26,6 +26,9 @@ public class RoadScenariosServiceImpl extends ServiceImpl<RoadScenariosMapper, R
     @Autowired
     private GatherScenariosService gatherScenariosService;
 
+    @Autowired
+    private RoadScenariosMapper roadScenariosMapper;
+
     @Override
     public RoadScenariosReq roadList(RoadScenariosReq req) {
         RoadScenariosReq roadScenariosReq = new RoadScenariosReq();
@@ -51,6 +54,16 @@ public class RoadScenariosServiceImpl extends ServiceImpl<RoadScenariosMapper, R
             roadScenariosReq.setGatherScenariosList(scenariosArrayList);
         }
         return roadScenariosReq;
+    }
+
+    @Override
+    public List<RoadScenarios> getRoadList(RoadScenarios roadScenarios) {
+        LambdaQueryWrapper <RoadScenarios> QueryWrapper = new LambdaQueryWrapper<>();
+        //根据Type的id来查询road数据,一个id对应多个数据
+        QueryWrapper.eq(RoadScenarios::getTypeId,roadScenarios.getTypeId());
+        //根据查询条件，查询road的所有场景放list中
+        List<RoadScenarios> roadlist = roadScenariosMapper.selectList(QueryWrapper);
+        return roadlist;
     }
 }
 

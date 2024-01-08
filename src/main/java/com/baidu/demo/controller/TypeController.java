@@ -18,7 +18,7 @@ public class TypeController {
 
     @PostMapping("sceneList")
     public Result<TypeReq> sceneList(@RequestBody TypeReq req){
-        TypeReq typeReq = typeService.sceneList(req);
+        TypeReq typeReq = typeService.sceneList(req);//传入typeName进行判断
         return  Result.success(typeReq);//返回type,包括type的id，name，以及根据type的id查询到的所有road
     }
 }
