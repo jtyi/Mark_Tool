@@ -53,8 +53,6 @@ public class UserController {
             if(bool1){//userone为true，说明没有查到对象,可以注册
                 //注册成功后，根据用户去数据库查找数据，并返回给前端，包含id
                 User registerUserId = userService.getRegisterUserId(user);
-                //同时把用户名及用户id存到detaile表
-                //startService.setRegister(user);
                 return Result.success(registerUserId);
             }else {
                 return Result.error("注册失败");

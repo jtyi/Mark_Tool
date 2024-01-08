@@ -35,10 +35,10 @@ public class StartController {
 
 
 
-    @PostMapping ("end")//点击结束，传入userid，计算结束时间，同时把结束时间以及时间间隔数据存入表格
+    @PostMapping ("end")//点击结束，传入userid，数据id，计算结束时间，同时把结束时间以及时间间隔数据存入表格
     public Result<Date> endtime( @RequestBody DetailTableReq req) throws ParseException {
 //        //获取总间隔时间（秒）
-        DetailTable beginTime = startService.getBeginTime(req);//根据userid以及begintime获取开始时间，并算出时间间隔
+        DetailTable beginTime = startService.getBeginTime(req);//根据userid以及数据id获取开始时间，并算出时间间隔
         long startTime = beginTime.getBeginTime().getTime();
         DateTime endTime1 = DateUtil.date();
 

@@ -20,7 +20,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/generateDocument")//用来最后生成文档
 public class SelectTimeDocument {
-    //前端发来user_id,begintime,endtime去detial_table表根据user_id查数据，并转化成excel表格
+    //前端发来user_id,begintime,endtime去detial_table表根据user_id查数据并在时间范围内，并转化成excel表格
     @Autowired
     private StartService startService;
     @PostMapping("selectexport")//生成导出json文档
