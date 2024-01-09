@@ -5,12 +5,10 @@ import com.baidu.demo.request.TypeReq;
 import com.baidu.demo.service.RoadScenariosService;
 import com.baidu.demo.util.Tools;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.baidu.demo.entity.Type;
 import com.baidu.demo.service.TypeService;
 import com.baidu.demo.Mapper.TypeMapper;
-import io.swagger.models.auth.In;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
