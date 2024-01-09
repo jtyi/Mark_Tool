@@ -10,10 +10,12 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 @Slf4j
@@ -23,16 +25,21 @@ public class SelectTimeDocument {
     //前端发来user_id,begintime,endtime去detial_table表根据user_id查数据并在时间范围内，并转化成excel表格
     @Autowired
     private StartService startService;
-    @PostMapping("selectexport")//生成导出json文档
-    public Result<String> generate(HttpServletResponse response, @RequestBody DetailTable detailTable) throws IOException {
+    @GetMapping("selectexport")//生成导出json文档
+    public Result<String> generate(HttpServletResponse response, @RequestParam(name = "startDate") @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") Date beginTime,@RequestParam(value = "userId" ) Long userId,  @RequestParam(name = "endDate") @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") Date endTime) throws IOException {
         //根据用户id查询所有数据
         //把session的用户id取出来
 
-        if(detailTable.getBeginTime().getTime() >= detailTable.getEndTime().getTime()){//判断起始时间如果大于等于结束时间，则返回错误消息
+        //把前端传来的字符串类型转化为Date类型
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        //Date beginDate = dateFormat.parse(beginTime);
+        //Date endDate = dateFormat.parse(endTime);
+
+        if(beginTime.getTime() >= endTime.getTime()){//判断起始时间如果大于等于结束时间，则返回错误消息
             return Result.error("生成失败,请输入正确的时间范围");
         }
 
-        List<DetailTable> detailtablelist = startService.getSelectDocument(detailTable);//获取想要的时间段
+        List<DetailTable> detailtablelist = startService.getSelectDocument(userId,beginTime,endTime);//获取想要的时间段
 
 
         response.setCharacterEncoding("UTF-8");

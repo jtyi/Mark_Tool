@@ -28,7 +28,7 @@ public class GenerateDocument {
         @Autowired
         private StartService startService;
         @GetMapping("export")//生成导出json文档
-        public Result<String> generate(HttpServletResponse response, @RequestParam("userId") Long userId) throws IOException {
+        public Result<String> generate(HttpServletResponse response, @RequestParam(value = "userId" ,required = false) Long userId) throws IOException {
             //根据用户id查询所有数据
             //把session的用户id取出来
 

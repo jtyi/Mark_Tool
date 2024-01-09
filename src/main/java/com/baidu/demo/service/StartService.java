@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.servlet.http.HttpSession;
 
 import java.text.ParseException;
+import java.util.Date;
 import java.util.List;
 
 public interface StartService extends IService<DetailTable> {
@@ -25,5 +26,5 @@ public interface StartService extends IService<DetailTable> {
 
     Integer deleteDocument(DetailTable detailTable);
 
-    List<DetailTable> getSelectDocument(DetailTable detailTable);
+    List<DetailTable> getSelectDocument(Long userId, Date beginTime,Date endTime);
 }

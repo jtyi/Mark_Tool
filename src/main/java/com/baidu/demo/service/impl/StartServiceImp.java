@@ -126,12 +126,12 @@ public class StartServiceImp extends ServiceImpl<StartMapper, DetailTable> imple
 
     @Override
     //根据userId,begintime,endtime获取想要时间段的数据
-    public List<DetailTable> getSelectDocument(DetailTable detailTable) {
+    public List<DetailTable> getSelectDocument(Long userId, Date beginTime,Date endTime) {
         LambdaQueryWrapper<DetailTable> QueryWrapper = new LambdaQueryWrapper<>();
-        QueryWrapper.eq(DetailTable::getUserId,detailTable.getUserId())
+        QueryWrapper.eq(DetailTable::getUserId,userId)
                 .isNotNull(DetailTable::getEndTime)
-                .ge(DetailTable::getBeginTime,detailTable.getBeginTime())//数据采集的开始时间大于等于给定的初始时间
-                .le(DetailTable::getBeginTime,detailTable.getEndTime());//数据采集的开始时间小于等于给定的结束时间
+                .ge(DetailTable::getBeginTime,beginTime)//数据采集的开始时间大于等于给定的初始时间
+                .le(DetailTable::getBeginTime,endTime);//数据采集的开始时间小于等于给定的结束时间
         List<DetailTable> detailtablelist = startMapper.selectList(QueryWrapper);
         return detailtablelist;
     }
